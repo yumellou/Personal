@@ -1,0 +1,209 @@
+import java.util.Scanner;
+import java.lang.Math;
+
+public class ShapesCalc {
+
+    public static void main(String[] args) {
+  
+        Scanner in=new Scanner(System.in);
+        GeoShapesCalc shape=new GeoShapesCalc();
+        
+        
+//Declarations && Initializations
+        String choice, loop;
+        int choice2;
+        double radius, result, base, height, side, sideA, sideB, sideC, area, length, width;
+        result = 0;
+
+//Beginning
+        System.out.println("=== =Welcome to basic shape-related calculator= ===");
+        do {
+        System.out.println("Pick a Shape to perform Calculation?");
+        System.out.println("Choices: Circle, Triangle, Square, Rectangle, Parallelogram");
+        System.out.print("Enter Shape: ");
+        choice = in.next();
+ // CIRCLE       
+        if (choice.equalsIgnoreCase("Circle")) {
+            System.out.println("======= =CIRCLE CALCULATIONS= =======");
+            System.out.println("Select a Number to perform Calculation.");
+            System.out.println("1.\tArea");
+            System.out.println("2.\tDiameter");
+            System.out.println("3.\tCircumference");
+            System.out.println("4.\tSemi-Circle Area");
+            System.out.println("5.\tSemi-Circle Perimeter");
+            System.out.print("Choice: ");
+            choice2 = in.nextInt();
+            System.out.print("Enter value for Radius: ");
+            radius = in.nextDouble();
+            
+            switch (choice2) {
+                case 1:
+                    result = shape.circleArea(radius);
+                    break;
+                case 2:
+                    result = shape.circleDiameter(radius);
+                    break;
+                case 3:
+                    result = shape.circleCircumference(radius);
+                    break;
+                case 4:
+                    result = shape.circleSemiArea(radius);
+                    break;
+                case 5:
+                    result = shape.circleSemiPerimeter(radius);
+                    break;
+                default:
+                    System.out.println("Not a valid Input");
+            }
+            System.out.printf("%.2f", result);
+ // TRIANGLE            
+        } else if (choice.equalsIgnoreCase("Triangle")) {
+            System.out.println("====== =TRIANGLE CALCULATIONS= ======");
+            System.out.println("Select a Number to perform Calculation.");
+            System.out.println("1.\tArea");
+            System.out.println("2.\tPerimeter");
+            System.out.print("Choice: ");
+            choice2 = in.nextInt();
+            
+            switch (choice2) {
+                case 1:
+                    System.out.print("Enter value for Base: ");
+                    base = in.nextDouble();
+                    System.out.print("Enter value for Height: ");
+                    height = in.nextDouble();
+                    result = shape.triangleArea(base, height);
+                    break;
+                case 2:
+                    System.out.print("Enter value for side A: ");
+                    sideA = in.nextDouble();
+                    System.out.print("Enter value for side B: ");
+                    sideB = in.nextDouble();
+                    System.out.print("Enter value for side C: ");
+                    sideC = in.nextDouble();
+                    result = shape.trianglePerimeter(sideA, sideB, sideC);
+                    break;
+                default:
+                    System.out.println("Not a Valid Input");
+            }
+            System.out.printf("%.2f", result);
+ // SQUARE
+        } else if (choice.equalsIgnoreCase("Square")) {
+            System.out.println("====== =SQUARE CALCULATIONS= ======");
+            System.out.println("Select a Number to perform Calculation.");
+            System.out.println("1.\tArea");
+            System.out.println("2.\tPerimeter");
+            System.out.print("Choice: ");
+            choice2 = in.nextInt();
+            System.out.print("Enter value for Side: ");
+            side = in.nextDouble();
+            
+            switch (choice2) {
+                case 1:
+                    result = shape.squareArea(side);
+                    break;
+                case 2:
+                    result = shape.squarePerimeter(side);
+                    break;
+                default:
+                    System.out.println("Not a Valid Input");
+            }
+            System.out.printf("%.2f", result);
+ // RECTANGLE
+        } else if (choice.equalsIgnoreCase("Rectangle")) {
+            System.out.println("====== =RECTANGLE CALCULATIONS= ======");
+            System.out.println("Select a Number to perform Calculation.");
+            System.out.println("1.\tArea");
+            System.out.println("2.\tPerimeter");
+            System.out.println("3.\tLength");
+            System.out.println("4.\tHeight");
+            System.out.print("Choice: ");
+            choice2 = in.nextInt();
+            
+            switch (choice2) {
+                case 1:
+                    System.out.print("Enter Length: ");
+                    length = in.nextDouble();
+                    System.out.print("Enter Width: ");
+                    width = in.nextDouble();
+                    result = shape.rectangleArea(length, width);
+                    break;
+                case 2:
+                    System.out.print("Enter Length: ");
+                    length = in.nextDouble();
+                    System.out.print("Enter Width: ");
+                    width = in.nextDouble();
+                    result = shape.rectanglePerimeter(length, width);
+                    break;
+                case 3:
+                    System.out.print("Enter Area: ");
+                    area = in.nextDouble();
+                    System.out.print("Enter Width: ");
+                    width = in.nextDouble();
+                    result = shape.recatangleLength(area, width);
+                    break;
+                case 4:
+                    System.out.print("Enter Area: ");
+                    area = in.nextDouble();
+                    System.out.print("Enter Length: ");
+                    length = in.nextDouble();
+                    result = shape.rectangleWidth(area, length);
+                    break;
+                default:
+                    System.out.println("Not a Valid Input");
+            }
+            System.out.printf("%.2f", result);
+ // PARALLELOGRAM
+        } else if (choice.equalsIgnoreCase("Parallelogram")) {
+            System.out.println("====== =PARALLELOGRAM CALCULATIONS= ======");
+            System.out.println("Select a Number to perform Calculation.");
+            System.out.println("1.\tArea");
+            System.out.println("2.\tPerimeter");
+            System.out.println("3.\tBase");
+            System.out.println("4.\tHeight");
+            System.out.print("Choice: ");
+            choice2 = in.nextInt();
+            
+            switch (choice2) {
+                case 1:
+                    System.out.print("Enter Base: ");
+                    base = in.nextDouble();
+                    System.out.print("Enter Height: ");
+                    height = in.nextDouble();
+                    result = shape.parallelogramArea(base, height);
+                    break;
+                case 2:
+                    System.out.print("Enter side A: ");
+                    sideA = in.nextDouble();
+                    System.out.print("Enter side B: ");
+                    sideB = in.nextDouble();
+                    result = shape.parallelogramPerimeter(sideA, sideB);
+                    break;
+                case 3:
+                    System.out.print("Enter Area: ");
+                    area = in.nextDouble();
+                    System.out.print("Enter Height: ");
+                    height = in.nextDouble();
+                    result = shape.parallelogramBase(area, height);
+                    break;
+                case 4:
+                    System.out.print("Enter Area: ");
+                    area = in.nextDouble();
+                    System.out.print("Enter Base: ");
+                    base = in.nextDouble();
+                    result = shape.parallelogramHeight(area, base);
+                    break;
+                default:
+                    System.out.println("Not a Valid Input");
+            }
+            System.out.printf("%.2f", result);
+
+        } else {
+            System.out.println("\nNot a valid Input");
+        }
+            System.out.println("\nRestart? [Y/N]");
+            loop = in.next();
+        } while (loop.equalsIgnoreCase("Y"));
+    }
+    
+    
+}
